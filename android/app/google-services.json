@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1037364861431",
+    "project_id": "rironiminimart",
+    "storage_bucket": "rironiminimart.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1037364861431:android:1779febba68991f5f8b6f2",
+        "android_client_info": {
+          "package_name": "com.rironi.minimart"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1037364861431-3b7ih3rkthafd5b6thqlkqgpmukdpk6a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.rironi.minimart",
+            "certificate_hash": "d9d48070c0a885fa2dd97a0fa530bf340e50bea1"
+          }
+        },
+        {
+          "client_id": "1037364861431-gr82pajede0nh00hnalfsl4acm0dvida.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAINKFYycJDWtBww6nFRZGMdm260tD7vBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1037364861431-gr82pajede0nh00hnalfsl4acm0dvida.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1037364861431-vkgfor2h6729n2ftu58eflh4adgvdq7m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.rironiMiniMart"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

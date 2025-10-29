@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:get/get.dart';
+import 'package:rironi_mini_mart/common/widgets/success_screen/success_screen.dart';
+import 'package:rironi_mini_mart/utils/constants/image_strings.dart';
+import 'package:rironi_mini_mart/utils/constants/text_strings.dart';
+import 'package:rironi_mini_mart/utils/popups/loaders.dart';
+
+import '../../../../data/repositories/authentication_repository.dart';
+
+class VerifyEmailController extends GetxController {
+  static VerifyEmailController get instance => Get.find();
+
+//   send Email whenever Verify Screen appears and set timer for aouto redirect
+
+  @override
+  void onInit() {
+    sendEmailVerification();
+    setTimerForAutoRedirect();
+    super.onInit();
+  }
+
+  // Send Email verification link
+  sendEmailVerification() async {
+    try {
+      await AuthenticationRepository.instance.sendEmailVerification();
+      TLoaders.errorSnackBar(title: 'Email sent',
+          message: 'Please Check your inbox and verify your email');
+
+      }catch (e)
+      {
+        TLoaders.errorSnackBar(title: 'Anguka Nayo', message: e.toString());
+      }
+    }
+
+  // Time to automatically redirect on email verification
+  setTimerForAutoRedirect() {
+    Timer.periodic(const Duration(seconds: 1), (timer) async {
+      await FirebaseAuth.instance.currentUser?.reload();
+      final user = FirebaseAuth.instance.currentUser;
+      if (user?.emailVerified ?? false) {
+        timer.cancel();
+        Get.off(() =>
+            SuccessScreen(
+                image: TImages.verifyIllustration,
+                title: TTexts.yourAccountCreatedTitle,
+                subTitle: TTexts.yourAccountCreatedSubTitle,
+                onPressed: ()=> AuthenticationRepository.instance.screenRedirect(),
+            ),
+        );
+      }
+    });
+  }
+
+// Manually check if Email verified
+  checkEmailVerificationStatus() async{
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if(currentUser != null && currentUser.emailVerified){
+      Get.off(() =>
+          SuccessScreen(
+            image: TImages.verifyIllustration,
+            title: TTexts.yourAccountCreatedTitle,
+            subTitle: TTexts.yourAccountCreatedSubTitle,
+            onPressed: ()=> AuthenticationRepository.instance.screenRedirect(),
+          ),
+      );
+    }
+  }
+}
